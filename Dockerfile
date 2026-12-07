@@ -28,7 +28,7 @@ RUN pip install --no-cache-dir uv && \
 #   interface.
 # Monolith example (host network, canonical template deploy/my-unraid-mcp.xml):
 #   MCP_HOST=10.10.10.50 MCP_PORT=8078 MCP_ALLOWED_HOSTS=10.10.10.50
-#   MCP_ALLOWED_CLIENTS=192.168.0.240 UNRAID_API_URL=http://127.0.0.1/graphql
+#   MCP_ALLOWED_CLIENTS=192.168.0.240,192.168.0.60 UNRAID_API_URL=http://127.0.0.1/graphql
 # No EXPOSE: the port comes from MCP_PORT at run time and host networking
 # ignores EXPOSE, so a fixed one would advertise the wrong port.
 ENV UNRAID_TRANSPORT=http \

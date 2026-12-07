@@ -15,6 +15,6 @@
   <Config Name="MCP_HOST" Target="MCP_HOST" Default="10.10.10.50" Mode="" Description="bind address, one specific IP, never 0.0.0.0 - #360" Type="Variable" Display="advanced" Required="true" Mask="false">10.10.10.50</Config>
   <Config Name="MCP_PORT" Target="MCP_PORT" Default="8078" Mode="" Description="bind port - #360" Type="Variable" Display="advanced" Required="true" Mask="false">8078</Config>
   <Config Name="MCP_ALLOWED_HOSTS" Target="MCP_ALLOWED_HOSTS" Default="10.10.10.50" Mode="" Description="Host header allowlist - #334" Type="Variable" Display="advanced" Required="true" Mask="false">10.10.10.50</Config>
-  <Config Name="MCP_ALLOWED_CLIENTS" Target="MCP_ALLOWED_CLIENTS" Default="192.168.0.240" Mode="" Description="Source IP allowlist (vclaude02) - #334" Type="Variable" Display="advanced" Required="true" Mask="false">192.168.0.240</Config>
+  <Config Name="MCP_ALLOWED_CLIENTS" Target="MCP_ALLOWED_CLIENTS" Default="192.168.0.240,192.168.0.60" Mode="" Description="Source IP allowlist (vclaude02) - #334" Type="Variable" Display="advanced" Required="true" Mask="false">192.168.0.240,192.168.0.60</Config>
   <Config Name="Config" Target="/config" Default="/mnt/user/appdata/unraid-mcp" Mode="ro" Description="http-token + unraid-api.key owned by uid 10078 mode 600, dir 700 - #334 #360" Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/unraid-mcp</Config>
 </Container>
