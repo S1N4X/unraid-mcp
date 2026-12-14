@@ -54,3 +54,35 @@ UNRAID_MCP_LIVE_URL=http://10.10.10.50:8078 uv run pytest tests/test_live_http.p
 - `test_deploy_dry_run.py` — `deploy.sh --dry-run` with fake docker/ssh: no calls, step order, exit 2 on bad suffix
 - `test_live.py` — opt-in (`UNRAID_LIVE=1`) read-only smoke against a real server
 - `test_live_http.py` — opt-in (`UNRAID_MCP_LIVE_URL`) HTTP smoke of a deployed server: `/health`, 401 without token, `health.ping`, `system.time`
+
+<!-- notes-vault-constitution-stanza:v3 -->
+## Centralized Documentation
+
+This project's `docs/` directory is a **symlink** to the centralized notesAI wiki (v3 three-tier vault):
+
+    docs -> /home/chemist/vault/wiki/projects/unraid-mcp/docs
+
+- The authoritative copy lives on the vault SMB share (`/home/chemist/vault/`).
+- `docs/` is in `.gitignore`; do not commit it to this repo.
+- The governing schema for everything under `docs/` is `/home/chemist/vault/CONSTITUTION.md`. Read it before structural changes.
+
+### First step in every session: verify the symlink is live
+
+Git does not track the symlink. `git checkout`, `git reset --hard`, fresh clone, or `git worktree add` all remove it. Run this at session start:
+
+    mountpoint -q /home/chemist/vault || { echo "vault share not mounted"; exit 1; }
+    if [ ! -L docs ]; then
+      [ -e docs ] && { echo "docs/ exists but isn't a symlink — investigate"; exit 1; }
+      ln -s /home/chemist/vault/wiki/projects/unraid-mcp/docs docs
+    fi
+
+If the share is not mounted, **mount it — do not create a local `docs/` folder.**
+
+### Other rules
+
+- New host setup: same one-liner. Per-host, once.
+- Never add `docs/` back to git tracking.
+- Never place non-docs content (code, secrets, build output) under `docs/`.
+
+Wiki conventions: YAML frontmatter on new pages; Obsidian wikilinks; cross-cutting concepts live at `wiki/methodology/concepts/`, not under this project.
+<!-- /notes-vault-constitution-stanza:v3 -->
